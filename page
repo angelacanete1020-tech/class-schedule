@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Class Schedule</title>
+
+<style>
+
+body{
+font-family: Arial, sans-serif;
+margin:40px;
+}
+
+table{
+border-collapse: collapse;
+margin: auto;
+margin-top:20px;
+width:40%;
+}
+
+th, td{
+border:1px solid gray;
+padding:10px;
+text-align:center;
+}
+
+tfoot{
+font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Class Schedule</h1>
+</header>
+
+<main>
+
+<h2>Morning Routine (Ordered List)</h2>
+
+<ol>
+<li>Wake up</li>
+<li>Take a bath</li>
+<li>Eat breakfast</li>
+<li>Go to school</li>
+</ol>
+
+
+<h2>My Subjects (Unordered List)</h2>
+
+<ul>
+<li>Web Development</li>
+<li>Computer Programming</li>
+<li>Basic Electronics</li>
+</ul>
+
+
+<h2>Student Grade Table</h2>
+
+<table>
+
+<thead>
+<tr>
+<th>Instructor</th>
+<th>Subject</th>
+<th>Grade</th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr>
+<td>Mr. Bernie Empaces</td>
+<td>Web Development</td>
+<td class="score">1.9</td>
+</tr>
+
+<tr>
+<td>Ms. Irene Eda</td>
+<td>Computer Programming</td>
+<td class="score">2.0</td>
+</tr>
+
+<tr>
+<td>Mr. Teodoro Comayas</td>
+<td>Basic Electronics</td>
+<td class="score">2.0</td>
+</tr>
+
+</tbody>
+
+<tfoot>
+<tr>
+<td colspan="2">Average Score</td>
+<td id="average"></td>
+</tr>
+</tfoot>
+
+</table>
+
+</main>
+
+<footer>
+</footer>
+
+<script>
+
+let scores = document.querySelectorAll(".score");
+let total = 0;
+
+for(let i=0;i<scores.length;i++){
+total += parseFloat(scores[i].innerText);
+}
+
+let average = (total / scores.length).toFixed(2);
+document.getElementById("average").innerText = average;
+
+</script>
+
+</body>
+</html>
